@@ -4,7 +4,7 @@ The menu extension and the bar widget are separate integrations. Installing the 
 
 ## 1. Package, application launcher and menu
 
-Install zcalld 0.2 or newer, then install the `zcall-omarchy` Arch package. Its desktop entry makes **Zcall** visible in the ordinary application launcher.
+Install zcalld 0.2 or newer, then install the `zcall-omarchy` Arch package. The package can be installed on plain Arch without Omarchy: run `zcall-omarchy menu` in an existing terminal. The desktop launcher, menu extension and native bar widget require Omarchy 4.5 or newer; install and configure Omarchy separately before following the integration steps below.
 
 ```sh
 yay -S zcall-omarchy

@@ -69,6 +69,19 @@ class PanelEntry(unittest.TestCase):
                 self.assertEqual(code, 1)
                 action.assert_not_called()
 
+    def test_show_without_omarchy_uses_current_terminal(self):
+        with patch.object(cli.shutil, 'which', return_value=None), patch.object(cli.install, 'menu_is_installed', return_value=False), patch.object(sys.stdin, 'isatty', return_value=True), patch.object(sys.stdout, 'isatty', return_value=True), patch.object(cli, 'Client') as client, patch.object(cli, 'UI') as ui:
+            cli.show_panel(ROOT, '/tmp/fixture.conf')
+            client.assert_called_once_with('/tmp/fixture.conf')
+            ui.assert_called_once_with(client.return_value)
+            ui.return_value.run.assert_called_once_with('menu')
+
+    def test_missing_omarchy_without_terminal_reports_actionable_error(self):
+        with patch.object(cli.shutil, 'which', return_value=None), patch.object(cli.install, 'menu_is_installed', return_value=False), patch.object(sys.stdin, 'isatty', return_value=False), patch.object(cli, 'UI') as ui:
+            with self.assertRaisesRegex(cli.Error, 'Run zcall-omarchy menu in a terminal'):
+                cli.show_panel(ROOT)
+            ui.assert_not_called()
+
     def test_native_show_uses_one_existing_ipc_target(self):
         with patch.object(cli.shutil, 'which', return_value='/usr/bin/omarchy-shell'), patch.object(cli.subprocess, 'run', return_value=Mock(returncode=0, stdout='ok\n')) as run, patch.object(cli, 'launch') as launch:
             cli.show_panel(ROOT)

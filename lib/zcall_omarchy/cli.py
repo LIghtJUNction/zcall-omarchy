@@ -29,6 +29,9 @@ def launch(root, section, config=None):
             os.execv(command, [command, "summon", "zcall"])
     terminal = shutil.which("omarchy-launch-terminal")
     if not terminal:
+        if sys.stdin.isatty() and sys.stdout.isatty():
+            UI(Client(config)).run(section)
+            return
         raise Error("Omarchy's terminal launcher is unavailable. Run zcall-omarchy menu in a terminal.")
     arguments = [terminal, str(root / "bin/zcall-omarchy")]
     if config:

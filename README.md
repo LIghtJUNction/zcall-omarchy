@@ -19,7 +19,7 @@ The top-right **Open** button focuses the optional desktop GUI if it is already 
 
 ## Install the native panel
 
-Requirements are Omarchy **4.5**, Python **3.11+**, and zcalld **0.2+**. Python uses only its standard library. Omarchy supplies Quickshell, the UI components, the configured terminal and `gum`. The optional `zcalld-compat` package provides the backend's community, OAuth, privacy and advanced-routing capabilities. Explicit quota updates require its quota capability (available from **0.1.6**); older helpers retain saved readings and show how to enable updates.
+The Arch package requires Python **3.11+**, `gum`, and zcalld **0.2+**. Python uses only its standard library. On plain Arch, run `zcall-omarchy menu` in a terminal. The native panel and menu integration additionally require an existing Omarchy **4.5+** desktop, which supplies Quickshell, its UI components and terminal launcher. Omarchy is not installed by the AUR package. The optional `zcalld-compat` package provides the backend's community, OAuth, privacy and advanced-routing capabilities. Explicit quota updates require its quota capability (available from **0.1.6**); older helpers retain saved readings and show how to enable updates.
 
 Register the frontend through Omarchy's Git plugin manager:
 
